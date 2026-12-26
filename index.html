@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>三家配套企业资料包</title>
+<style>
+:root{
+  --deep:#17302B; --deep2:#20423A; --copper:#B08A4E; --copper-l:#CBA97A;
+  --paper:#F7F3EA; --card:#FFFDF8; --strip:#F1EADA;
+  --ink:#15181B; --ink2:#3E433F; --muted:#8B877C; --hair:#DCD2BC; --risk:#8C2E24;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;overflow-x:hidden}
+body{background:var(--paper);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+     font-size:15px;line-height:1.72;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+.wrap{max-width:760px;margin:0 auto;padding-bottom:40px}
+
+/* 顶部 */
+.hero{background:var(--deep);color:#fff;padding:22px 18px 0;border-bottom:3px solid var(--copper)}
+.hero .kick{font-size:11px;letter-spacing:.22em;color:var(--copper-l)}
+.hero h1{font-size:25px;line-height:1.34;margin:10px 0 4px;font-weight:700;letter-spacing:.01em}
+.hero .sub{font-size:12.5px;color:#B9C6BE;margin:0 0 16px}
+.tabs{display:flex;gap:0;position:sticky;top:0;z-index:30;background:var(--deep);margin:0 -18px;padding:0 6px;
+      border-top:1px solid #2C4A42}
+.tabs a{flex:1 1 0;min-width:0;text-align:center;color:#B9C6BE;text-decoration:none;font-size:12.5px;padding:10px 2px;position:relative;white-space:nowrap;overflow:hidden}
+.tabs a b{display:block;font-size:10px;letter-spacing:.14em;color:var(--copper-l);font-weight:400}
+.tabs a.on{color:#fff}
+.tabs a.on:after{content:"";position:absolute;left:16%;right:16%;bottom:0;height:2px;background:var(--copper)}
+
+/* 企业头 */
+.co{padding:26px 18px 0}
+.co .rom{font-size:12px;letter-spacing:.2em;color:var(--copper)}
+.co h2{font-size:26px;margin:4px 0 2px;letter-spacing:.01em}
+.co .kind{font-size:12.5px;color:var(--muted)}
+.co .stat{display:flex;gap:8px;margin:14px 0 4px;background:var(--strip);padding:11px 12px}
+.co .stat div{flex:1 1 0;min-width:0}
+.co .stat b{display:block;font-size:18px;line-height:1.25}
+.co .stat span{font-size:10.5px;color:var(--muted);display:block;line-height:1.4}
+.co .stat i{font-style:normal;font-size:11px;color:var(--muted)}
+
+/* 区块 */
+.blk{padding:22px 18px 0}
+.blk h3{font-size:12px;letter-spacing:.16em;color:var(--copper);margin:0 0 2px;font-weight:400}
+.blk h3 em{font-style:normal;display:block;font-size:16px;letter-spacing:0;color:var(--ink);margin-top:5px;font-weight:700}
+.blk .note{font-size:12px;color:var(--muted);margin:6px 0 12px}
+
+/* 视频 */
+.vids{display:flex;flex-direction:column;gap:10px}
+.vid{display:flex;align-items:center;gap:13px;background:var(--deep);color:#fff;padding:14px;text-decoration:none;border:0;width:100%;text-align:left;font-family:inherit}
+.vid .play{width:40px;height:40px;flex:0 0 40px;border:1.5px solid var(--copper);border-radius:50%;display:flex;align-items:center;justify-content:center}
+.vid .play:before{content:"";border-left:12px solid var(--copper);border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.vid .tx{min-width:0;flex:1}
+.vid .tt{font-size:14px;line-height:1.35;display:block}
+.vid .du{font-size:11px;color:var(--copper-l);margin-top:2px;letter-spacing:.06em;display:block}
+
+/* 照片墙 */
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+.grid .ph{position:relative;background:#E7DFCE;aspect-ratio:4/3;overflow:hidden}
+.grid .ph img{width:100%;height:100%;object-fit:cover}
+.grid .ph span{position:absolute;left:0;right:0;bottom:0;font-size:9.5px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.55));padding:12px 5px 3px}
+
+/* 翻页器 */
+.pager{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:8px;padding-bottom:8px;-webkit-overflow-scrolling:touch}
+.pager::-webkit-scrollbar{display:none}
+.pager .pg{flex:0 0 86%;scroll-snap-align:center;background:#E9E1D0;border:1px solid var(--hair);min-height:200px;overflow:hidden}
+.pager .pg img{width:100%;height:auto;object-fit:contain;display:block}
+.pager-meta{display:flex;justify-content:space-between;align-items:center;font-size:11.5px;color:var(--muted);margin-top:2px}
+.pager-meta b{color:var(--ink);font-weight:600}
+.pmini{display:none;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin-top:8px}
+.pmini.on{display:grid}
+.pmini img{width:100%;aspect-ratio:4/3;object-fit:contain;background:#F2EEE4;border:1px solid var(--hair)}
+.tog{background:none;border:1px solid var(--hair);color:var(--copper);font-size:11px;padding:3px 9px;font-family:inherit;border-radius:2px}
+
+/* PPT 卡 */
+.ppt{display:flex;flex-direction:column;gap:10px}
+.ppt .s{background:var(--card);border:1px solid var(--hair);border-top:2.5px solid var(--copper);padding:13px 13px 12px}
+.ppt .s .n{font-size:10px;letter-spacing:.14em;color:var(--copper)}
+.ppt .s .h{font-size:14.5px;font-weight:700;margin:3px 0 6px;line-height:1.45}
+.ppt .s ul{margin:0;padding-left:15px}
+.ppt .s li{font-size:12.5px;color:var(--ink2);margin:2px 0;line-height:1.6}
+.ppt .s .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:9px;overflow:hidden}
+.ppt .s .pics img{aspect-ratio:4/3;object-fit:contain;background:#F2EEE4;width:100%;max-width:100%;display:block}
+
+/* 文字稿 */
+details{background:var(--card);border:1px solid var(--hair);padding:0}
+details summary{list-style:none;padding:12px 14px;font-size:13px;color:var(--ink);display:flex;justify-content:space-between;align-items:center}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"展开";font-size:11px;color:var(--copper);letter-spacing:.08em}
+details[open] summary:after{content:"收起"}
+details .body{padding:0 14px 16px;font-size:13px;color:var(--ink2);white-space:pre-wrap;line-height:1.85;border-top:1px solid var(--hair);padding-top:12px}
+
+/* 页脚 */
+.foot{margin-top:34px;background:var(--deep);color:#C6BFAC;padding:18px;font-size:11.5px;line-height:1.9;border-top:3px solid var(--copper)}
+.foot b{color:#fff;font-weight:600;display:block;font-size:12.5px;margin-bottom:5px}
+
+/* 灯箱 / 视频层 */
+.lb{position:fixed;inset:0;background:#0B0F0E;z-index:99;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lb .bar{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;color:#DCD2BC;font-size:12px}
+.lb .bar button{background:none;border:1px solid #4A5B54;color:#DCD2BC;font-size:12px;padding:5px 11px;font-family:inherit}
+.lb .stage{flex:1;display:flex;align-items:center;justify-content:center;overflow:auto;padding:0 6px 6px}
+.lb .stage img{max-width:100%;max-height:100%;object-fit:contain}
+.lb .stage video{width:100%;max-height:100%;background:#000}
+.lb .nav{display:flex;justify-content:space-between;padding:10px 16px 20px}
+.lb .nav button{background:none;border:1px solid #4A5B54;color:#DCD2BC;padding:8px 18px;font-size:13px;font-family:inherit}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="kick">内 部 资 料　·　2026-12-26</div>
+    <h1>三家配套企业资料包</h1>
+    <p class="sub">剑涧　·　环泰　·　1018 无人机（备选）<br>画册、简介、现场照片与视频原件</p>
+    <nav class="tabs">
+      <a href="#jj" data-t="jj" class="on"><b>第一主力</b>剑涧</a>
+      <a href="#ht" data-t="ht"><b>第二主力</b>环泰</a>
+      <a href="#u1018" data-t="u1018"><b>备　选</b>1018</a>
+    </nav>
+  </div>
+
+  <section id="jj">
+    <div class="co">
+      <div class="rom">I</div>
+      <h2>剑涧</h2>
+      <div class="kind">研制与关键件型　·　四川剑涧机械设备有限公司</div>
+      <div class="stat">
+        <div><b>111<i> 人</i></b><span>职工</span></div>
+        <div><b>54<i> 台</i></b><span>加工中心（五轴 4）</span></div>
+        <div><b>80<i> 余台套</i></b><span>车/铣/线切割</span></div>
+      </div>
+    </div>
+    <div class="blk"><h3>VIDEO<em>现场视频</em></h3>
+      <div class="note">点击播放，手机全屏可横屏观看。</div>
+      <div class="vids" id="vids"></div>
+    </div>
+    <div class="blk"><h3>PHOTO<em>车间与厂区</em></h3>
+      <div class="note">点开可全屏左右滑动查看。</div>
+      <div class="grid" id="ph-jj"></div>
+    </div>
+    <div class="blk"><h3>CATALOG<em>企业画册</em></h3>
+      <div class="note">共 12 页，左右滑动翻页，点图放大。</div>
+      <div class="pager" id="pg-jj"></div>
+      <div class="pager-meta"><span>左右滑动翻页</span><span><b id="ix-jj">1</b> / 12</span></div>
+    </div>
+    <div class="blk"><h3>TEXT<em>企业文字介绍</em></h3>
+      <div class="note" style="margin-bottom:10px">原文照录，供核对细节。</div>
+      <details><summary>展开原文</summary><div class="body" id="txt-jj"></div></details>
+    </div>
+  </section>
+
+  <section id="ht">
+    <div class="co">
+      <div class="rom">II</div>
+      <h2>环泰</h2>
+      <div class="kind">批量制造与降本型　·　成都环泰睿诚科技有限公司</div>
+      <div class="stat">
+        <div><b>86<i> 人</i></b><span>职工</span></div>
+        <div><b>58<i> 台</i></b><span>核心设备（进口 35）</span></div>
+        <div><b>0.005<i> mm</i></b><span>加工精度</span></div>
+      </div>
+    </div>
+    <div class="blk"><h3>DECK<em>企业简介（20 页）</em></h3>
+      <div class="note">按原 PPT 顺序逐页呈现，图片为原件提取。</div>
+      <div class="ppt" id="ppt-ht"></div>
+    </div>
+    <div class="blk"><h3>PHOTO<em>车间、门头与证照</em></h3>
+      <div class="note">点开可全屏左右滑动查看。</div>
+      <div class="grid" id="ph-ht"></div>
+    </div>
+  </section>
+
+  <section id="u1018">
+    <div class="co">
+      <div class="rom">III</div>
+      <h2>1018 无人机</h2>
+      <div class="kind">整机与系统集成型　·　主体名称待补充</div>
+      <div class="stat">
+        <div><b>20<i> 余个</i></b><span>在册型号</span></div>
+        <div><b>5<i> 大谱系</i></b><span>靶机到反无</span></div>
+        <div><b>300<i> 架/月</i></b><span>FF70C 标注</span></div>
+      </div>
+    </div>
+    <div class="blk"><h3>CATALOG<em>产品简介</em></h3>
+      <div class="note">共 73 页，左右滑动翻页，点图放大。</div>
+      <div class="pager" id="pg-u1018"></div>
+      <div class="pager-meta"><span>左右滑动翻页</span><span><b id="ix-u1018">1</b> / 73</span></div>
+    </div>
+  </section>
+
+  <div class="foot">
+    <b>资料说明</b>
+    本包内容全部来自三家企业提供的画册、简介、现场照片与视频原件，未作改写；仅对图片尺寸做了压缩以便手机加载。<br>
+    剑涧画册 12 页、环泰 PPT 20 页、1018 产品简介 73 页、现场照片 20 张、视频 3 段（约 10 分钟）。<br>
+    内部参考　·　2026 年 12 月 26 日
+  </div>
+</div>
+
+<div class="lb" id="lb">
+  <div class="bar"><span id="lb-cap"></span><button onclick="closeLb()">关闭</button></div>
+  <div class="stage" id="lb-stage"></div>
+  <div class="nav"><button onclick="stepLb(-1)">上一张</button><button onclick="stepLb(1)">下一张</button></div>
+</div>
+
+<script>
+const D = {"jianjian":{"pages":12,"photos":[{"src":"assets/jianjian/photos/p01.jpg","cap":"工厂大楼3"},{"src":"assets/jianjian/photos/p02.jpg","cap":"工厂大楼照1"},{"src":"assets/jianjian/photos/p03.jpg","cap":"工厂大楼照2"},{"src":"assets/jianjian/photos/p04.jpg","cap":"车间1"},{"src":"assets/jianjian/photos/p05.jpg","cap":"车间2"},{"src":"assets/jianjian/photos/p06.jpg","cap":"车间3"},{"src":"assets/jianjian/photos/p07.jpg","cap":"车间4"},{"src":"assets/jianjian/photos/p08.jpg","cap":"车间5"},{"src":"assets/jianjian/photos/p09.jpg","cap":"车间6"}],"videos":[{"src":"assets/jianjian/videos/2分16秒央视采访视频3.mp4","name":"2分16秒央视采访视频3","label":"央视采访","dur":"2 分 16 秒"},{"src":"assets/jianjian/videos/2分56秒视频2.mp4","name":"2分56秒视频2","label":"厂区与产线纪录","dur":"2 分 56 秒"},{"src":"assets/jianjian/videos/4分38秒视频1.mp4","name":"4分38秒视频1","label":"企业宣传片","dur":"4 分 38 秒"}],"text":"我们主要从事高精密航空航天精密零部件以及微波类产品的机械加工和部分设计工作，包括热设计、结构设计、TR组件。目前有加工中心54台，其中进口五轴加中心4台。柔性生产线两条共计10台设备，其余加工中心38台。在职职工111人，其中工艺技术8人，设计开发4人，品管9人，计划，生产，信息化，保密办，综合管理部等管理人员25人。我们的能力分为两部分，第一部分是机械加工的能力，其中包括较为突出的工艺能力，过程控制能力，以及全工序全业务流程信息化管理能力，20几年长期从事微波产品、结构产品、多空间复杂构件的精密加工。我们能力的第二部分是结构设计能力，微波TR组件设计能力，热设计能力，由我们自行设计的货运装载拖车和直轨花键以及散热机箱，已经列装于某型号直升机，我们完整完成过军用产品从第一步接受军方的《技术协议》或者《研制任务书》开始到2：邀请军方代表参与的《协议评审》，3：《研制方案评审》4：S阶段试制  5：《S阶段转D阶段评审》 6：D阶段相关实验  7：提交《设计定型方案》 8：生产定型的完整过程。另外，企业于2022年取得了高新技术企业证书，2024年取得了四川省专精特新中小企业证书。企业一直从事军品任务的设计和加工，并取得了相关资质证书，《二级保密资格》《新时代军标》《装备承制资格》《武器生产许可》。我们的客户有，中电第29研究所，贵州154厂，南昌372厂，中航凯天电子，中航719所，电子10所，44所，13所，704所，绵阳9院，中国兵器工业209所，洛阳613、612所等。我们承接以上单位的高精密及超高精密件的制造加工和部分设计任务。企业从2022年开始在信息化，数据化，自动化方面，投入超过2500万元。建立了自己的信息化部门，并对所有设备进行了联网，采集生产数据，通过数据分析来优化我们的排产，更高效更稳定的持续给客户提供服务。"},"huantai":{"slides2":[{"n":1,"head":"成都环泰睿诚科技有限公司","rest":[],"pics":[]},{"n":2,"head":"企业积淀","rest":["主业深耕"],"pics":["assets/huantai/ppt/s02_1.jpg","assets/huantai/ppt/s02_2.jpg","assets/huantai/ppt/s02_3.jpg"]},{"n":3,"head":"企业积淀","rest":["Part 01","企业概况    /  企业定位   /   质量管控","信息化管理    /   荣誉资质   /   标杆客户"],"pics":["assets/huantai/ppt/s03_1.jpg"]},{"n":4,"head":"成都环泰睿诚","rest":["HUANTECH  ·  COMPANY PROFILE 2026","2019","成立年份","3500㎡","生产场地","86人","专业团队","58台"],"pics":["assets/huantai/ppt/s04_1.jpg","assets/huantai/ppt/s04_2.jpg"]},{"n":5,"head":"2019 年","rest":["02 / 企业积淀  ·  公司定位","从 2019 年起步的一站式精密制造服务商","公司定位","一站式精密制造解决方案提供方","协同设计、工艺开发、精密制造、表面处理、结构装配、质量追溯的一站式闭环解决方案提供者","服务领域","航空  ·  航天  ·  电子  ·  半导体","成立时间"],"pics":["assets/huantai/ppt/s05_1.jpg"]},{"n":6,"head":"用品质说话","rest":["从精密加工到成品交付，以GJB定义每一个环节，守护产品卓越品质与企业信誉","通过了国军标质量管理体系以及航空航天与国防领域的质量管理体系认证","03 / 企业积淀  ·  质量管控"],"pics":["assets/huantai/ppt/s06_1.jpg","assets/huantai/ppt/s06_2.jpg","assets/huantai/ppt/s06_3.jpg"]},{"n":7,"head":"全链路质量管控体系：六道质控关卡，把质量做进每一道工序","rest":["03 / 企业积淀  ·  质量管控"],"pics":[]},{"n":8,"head":"原材料管控","rest":["演亦文化","质量全周期追溯:原材料批次复检  +  光谱成分化验  +  唯一身份标识，全链路物料可追溯。","从原材料环节开始对产品的质量把关","严格审核供应商资质，实施定点采购策略，从源头切断不合规风险，确保每一批次原料来源可查、合规可靠。","原材料管理制度","从制度层面对原材料的采购、领用、保存及追溯做出全面的规定","全维度进厂检验","供应商准入机制"],"pics":["assets/huantai/ppt/s08_1.jpg","assets/huantai/ppt/s08_2.jpg","assets/huantai/ppt/s08_3.jpg","assets/huantai/ppt/s08_4.jpg"]},{"n":9,"head":"信息化管理：让每一件产品，都有据可查","rest":["04 / 企业积淀  ·  信息化管理","工艺有记录、生产有追踪、质量有档案、交付有留存；四类记录全部在线，环环可追溯","管理信息化系统，覆盖工艺程序、过程记录、生产管理、质量记录的全过程。","信息化不只靠软件：网络边界决定数据安全，制度和复验决定录入系统的数据是否可信。","信息化管理系统"],"pics":["assets/huantai/ppt/s09_1.jpg"]},{"n":10,"head":"信息化系统","rest":["04 / 企业积淀  ·  信息化管理","一套系统，管住从原材料到交付的每一环"],"pics":[]},{"n":11,"head":"系统在内网运行，制度落在纸面，两头都要管住","rest":["04 / 企业积淀  ·  信息化管理","网络边界决定数据安全，制度和复验决定录入系统的数据是否可信。"],"pics":[]},{"n":12,"head":"荣誉资质","rest":["国家高新技术企业","四川省专精特新中小企业","成都市数字化车间","四川省先进级智能工厂","2024年度供应商质量突出奖","2025年度最佳协同供应商","05 / 企业积淀  ·  荣誉资质","四川省军民融合企业"],"pics":[]},{"n":13,"head":"标杆客户","rest":["航天某司","莱普科技","航空某司","泰格微波","成都玖信","光稳世纪","中电某所","斯北图"],"pics":["assets/huantai/ppt/s13_7.jpg"]},{"n":14,"head":"主业深耕","rest":["Part 02","核心业务   /   一站式闭环制造   /    设备集群","检验与测量   /   典型工件   /"],"pics":["assets/huantai/ppt/s14_1.jpg"]},{"n":15,"head":"微波通信类精密零部件解决方案","rest":["核心业务一","核心业务二","核心业务三","伺服系统及光机电一体化组件类精密零部件解决方案","半导体、商业卫星、商飞精密零部件解决方案","三大核心业务：聚焦精密零部件制造","面向军工通信领域，提供微波、毫米波、波导、红外、激光等通信类精密零部件加工与配套。","微波 · 毫米波 · 波导 · 红外 · 激光"],"pics":[]},{"n":16,"head":"从设计建议到包装交付，一站式闭环制造","rest":["02 / 主业深耕 ·  一站式制造闭环","提供协同研发、工艺设计、精密加工、表面处理、装配、质量可追溯的一站式服务，让客户省心省力。","协同研发","设计建议（DFM），前置识别图纸问题","工艺设计","工艺路线、编程与检测方案制定","精密加工","58 台加工中心集群，35 台进口"],"pics":[]},{"n":17,"head":"设备集群","rest":["各类加工中心58台｜进口设备35台｜加工精度0.005｜设备联网率90%","03 / 主业深耕 ·  设备集群","设备涵盖津上、FANUC、马扎克、海帝克、台湾高锋等品牌，具备铝合金、钛合金、高温合金及不锈钢等材料的批量加工能力。"],"pics":[]},{"n":18,"head":"检验与测量","rest":["闪测仪","全自动影像测量仪","数显测高仪","光谱仪","毫欧表","粗糙度仪仪","影像测量仪","三坐标测量仪"],"pics":[]},{"n":19,"head":"典型工件展示：光机电产品","rest":["加工难度：内孔及内槽深度大，长刀加工难度高；形位公差要求严苛，加工变形难管控；深内槽需精密电火花加工，钛合金电火花加工效率极低；工件结构复杂，工序繁多，管控难度大","05/ 主业深耕 · 典型工件"],"pics":[]},{"n":20,"head":"智能引领制造、品质铸造信赖、服务成就领先","rest":["帮助别人成功，自己就能成功","成为值得信赖的企业","成为让员工自我认同的企业","develop"],"pics":["assets/huantai/ppt/s20_1.jpg"]}],"photos":[{"src":"assets/huantai/photos/p01.jpg","cap":"公司门头照"},{"src":"assets/huantai/photos/p02.jpg","cap":"执照1"},{"src":"assets/huantai/photos/p03.jpg","cap":"执照2"},{"src":"assets/huantai/photos/p04.jpg","cap":"执照3"},{"src":"assets/huantai/photos/p05.jpg","cap":"生产数字化看板"},{"src":"assets/huantai/photos/p06.jpg","cap":"车间1"},{"src":"assets/huantai/photos/p07.jpg","cap":"车间2"},{"src":"assets/huantai/photos/p08.jpg","cap":"车间3"},{"src":"assets/huantai/photos/p09.jpg","cap":"车间4"},{"src":"assets/huantai/photos/p10.jpg","cap":"车间5"},{"src":"assets/huantai/photos/p11.jpg","cap":"车间6"}]},"u1018":{"pages":73}};
+const $ = s => document.querySelector(s);
+let LB = {list: [], i: 0};
+
+function esc(s){ return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+/* 视频 */
+const vids = D.jianjian.videos;
+$('#vids').innerHTML = vids.map((v,k)=>`
+  <button class="vid" data-v="${k}">
+    <span class="play"></span>
+    <span class="tx"><span class="tt">${esc(v.label)}</span>
+    <span class="du">时长 ${esc(v.dur)}</span></span>
+  </button>`).join('');
+document.querySelectorAll('.vid').forEach(b=>{
+  b.onclick = ()=> openVideo(vids[+b.dataset.v].src, vids[+b.dataset.v].name);
+});
+
+/* 照片墙 */
+function grid(el, list){
+  el.innerHTML = list.map((p,k)=>`<div class="ph" data-k="${k}"><img src="${p.src}" loading="lazy" alt=""><span>${esc(p.cap)}</span></div>`).join('');
+  el.querySelectorAll('.ph').forEach(d=>{
+    d.onclick = ()=> openLb(list, +d.dataset.k);
+  });
+}
+grid($('#ph-jj'), D.jianjian.photos);
+grid($('#ph-ht'), D.huantai.photos);
+
+/* 翻页器 */
+function pager(el, ixEl, count, base, cap){
+  el.innerHTML = Array.from({length:count},(_,i)=>
+    `<div class="pg"><img src="${base}p${String(i+1).padStart(2,'0')}.jpg" decoding="async" alt=""></div>`).join('');
+  const list = Array.from({length:count},(_,i)=>({src:base+'p'+String(i+1).padStart(2,'0')+'.jpg', cap:cap+' 第 '+(i+1)+' 页'}));
+  el.querySelectorAll('.pg').forEach((d,i)=> d.onclick = ()=> openLb(list, i));
+  let t;
+  el.addEventListener('scroll', ()=>{
+    clearTimeout(t);
+    t = setTimeout(()=>{
+      const w = el.scrollWidth / count;
+      const n = Math.min(count, Math.round(el.scrollLeft / w) + 1);
+      ixEl.textContent = n;
+    }, 90);
+  });
+  /* 缩略图导航 */
+  const mini = document.createElement('div');
+  mini.className = 'pmini';
+  mini.innerHTML = Array.from({length:count},(_,i)=>
+    `<img src="${base}p${String(i+1).padStart(2,'0')}.jpg" loading="lazy" data-i="${i}" alt="">`).join('');
+  el.after(mini);
+  mini.querySelectorAll('img').forEach(g=> g.onclick = ()=> openLb(list, +g.dataset.i));
+  const bar = el.nextElementSibling ? null : null;
+  const meta = el.parentNode.querySelector('.pager-meta');
+  if (meta){
+    const b = document.createElement('button');
+    b.className = 'tog'; b.textContent = '缩略图';
+    b.onclick = ()=>{
+      const on = mini.classList.toggle('on');
+      el.style.display = on ? 'none' : 'flex';
+      b.textContent = on ? '返回大图' : '缩略图';
+    };
+    meta.appendChild(b);
+  }
+}
+pager($('#pg-jj'), $('#ix-jj'), D.jianjian.pages, 'assets/jianjian/pages/', '剑涧画册');
+pager($('#pg-u1018'), $('#ix-u1018'), D.u1018.pages, 'assets/1018/pages/', '1018 产品简介');
+
+/* PPT */
+$('#ppt-ht').innerHTML = D.huantai.slides2.map(s=>{
+  const li = s.rest.length ? '<ul>'+s.rest.map(t=>`<li>${esc(t)}</li>`).join('')+'</ul>' : '';
+  const pics = s.pics.length ? '<div class="pics">'+s.pics.map(p=>`<img src="${p}" loading="lazy" alt="">`).join('')+'</div>' : '';
+  return `<div class="s"><div class="n">P${String(s.n).padStart(2,'0')}</div>
+    <div class="h">${esc(s.head)}</div>${li}${pics}</div>`;
+}).join('');
+document.querySelectorAll('#ppt-ht .pics img').forEach(img=>{
+  img.onclick = ()=>{
+    const all = Array.from(document.querySelectorAll('#ppt-ht .pics img')).map(x=>({src:x.src, cap:'环泰简介 图片'}));
+    openLb(all, all.findIndex(x=>x.src===img.src));
+  };
+});
+
+/* 文字 */
+$('#txt-jj').textContent = D.jianjian.text;
+
+/* 灯箱 */
+function openLb(list, i){
+  LB = {list, i};
+  document.querySelector('#lb .nav').style.display = 'flex';
+  $('#lb').classList.add('on');
+  render();
+}
+function render(){
+  const it = LB.list[LB.i];
+  $('#lb-stage').innerHTML = `<img src="${it.src}" alt="">`;
+  $('#lb-cap').textContent = (it.cap||'') + '　' + (LB.i+1) + ' / ' + LB.list.length;
+}
+function stepLb(d){
+  LB.i = (LB.i + d + LB.list.length) % LB.list.length;
+  render();
+}
+function closeLb(){
+  $('#lb').classList.remove('on');
+  $('#lb-stage').innerHTML = '';
+}
+let sx = 0;
+$('#lb').addEventListener('touchstart', e=> sx = e.touches[0].clientX);
+$('#lb').addEventListener('touchend', e=>{
+  const dx = e.changedTouches[0].clientX - sx;
+  if(Math.abs(dx) > 55){ stepLb(dx < 0 ? 1 : -1); }
+});
+
+/* 视频层 */
+function openVideo(src, name){
+  $('#lb').classList.add('on');
+  $('#lb-cap').textContent = name;
+  $('#lb-stage').innerHTML = `<video src="${src}" controls autoplay playsinline webkit-playsinline preload="metadata"></video>`;
+  document.querySelector('#lb .nav').style.display = 'none';
+}
+const _close = closeLb;
+closeLb = function(){
+  $('#lb').classList.remove('on');
+  $('#lb-stage').innerHTML = '';
+  document.querySelector('#lb .nav').style.display = 'flex';
+};
+
+/* 顶部导航高亮 */
+const secs = ['jj','ht','u1018'];
+window.addEventListener('scroll', ()=>{
+  const y = window.scrollY + 120;
+  let cur = 'jj';
+  secs.forEach(id=>{ const s = document.getElementById(id); if(s && s.offsetTop <= y) cur = id; });
+  document.querySelectorAll('.tabs a').forEach(a=> a.classList.toggle('on', a.dataset.t === cur));
+}, {passive:true});
+</script>
+</body>
+</html>

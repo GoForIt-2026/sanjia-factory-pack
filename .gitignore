@@ -1,0 +1,5 @@
+_*.log
+_*.out
+_*.err
+start-*.ps1
+data.json
